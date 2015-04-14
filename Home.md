@@ -10,6 +10,8 @@ instance = container.Get<IMyClass>();
 ```
 
 That's all you need to get started. SimpleInjector also supports constructor injection so that your types do not need to know about the container. You can also register constants like
+
+**IMPORTANT: You need to set CompilerOptions(ReflectionLevel = ReflectionLevel.Full) either on entire assembly, namespace or class for DuoCode to be able todo constructor injection**
 ```csharp
 var container = new Container();
 container.Bind<IMyClass>(new MyClass());
