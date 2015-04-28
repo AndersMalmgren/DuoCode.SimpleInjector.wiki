@@ -13,14 +13,14 @@ That's all you need to get started. SimpleInjector also supports constructor inj
 
 **IMPORTANT: You need to set CompilerOptions(ReflectionLevel = ReflectionLevel.Full) either on entire assembly, namespace or class for DuoCode to be able todo constructor injection**
 
-You can also register constants like
+You can also register **constants** like
 
 ```csharp
 var container = new Container();
 container.Bind<IMyClass>(new MyClass());
 ```
 
-Or singleton scopes like
+Or **singleton** scopes like
 
 ```csharp
 var container = new Container();
@@ -28,7 +28,7 @@ container.Bind<IMyClass, MyClass>()
 .InSingletonScope();
 ```
 
-You can also bind one interface to multiple concrete types like
+You can also bind one interface to **multiple concrete types** like
 
 ```csharp
 var container = new Container();
@@ -45,6 +45,19 @@ public class Foo
    public Foo(IEnumerable<IMyClass> instances) {}
 }
 ```
+
+You can also use **auto factories** from constructors like
+```csharp
+
+public class Foo
+{
+   public Foo(Func<IMyClass> factory) 
+   {
+      this.instance = factory();
+   }
+}
+```
+
 
 On the list of things to support
 * Child containers
