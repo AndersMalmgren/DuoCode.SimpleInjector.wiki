@@ -48,5 +48,3 @@ public class Foo
 
 On the list of things to support
 * Child containers
-* Auto factories
-* Multiple interface types to same concrete type
