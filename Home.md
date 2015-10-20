@@ -58,6 +58,11 @@ public class Foo
 }
 ```
 
-
+You can also use **open generic types**
+```csharp
+var container = new Container();
+container.Bind(typeof(IMyGenericType<>), typeof(MyGenericType<>));
+instance = container.Get<IMyGenericType<string>>();
+```
 On the list of things to support
 * Child containers
